@@ -1,7 +1,17 @@
-# mendeley-mcp-connector
+<h1 align="center">
+  <img src="docs/assets/banner.svg" alt="mendeley-mcp-connector: your Mendeley library, in Claude and other AI apps" width="100%">
+</h1>
 
-> **🚧 Work in progress.** Usable, but young: tested only on Windows, with Claude Desktop
-> and two real libraries. Interfaces may change before 1.0. Bug reports are welcome.
+<p align="center">
+  <a href="https://github.com/victoriacarbonell/mendeley-mcp-connector/actions/workflows/ci.yml"><img src="https://github.com/victoriacarbonell/mendeley-mcp-connector/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <img src="https://img.shields.io/badge/python-3.11%2B-3776AB" alt="Python 3.11 or newer">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-PolyForm%20Noncommercial-F59E0B" alt="License: PolyForm Noncommercial 1.0.0"></a>
+</p>
+
+> **Ready to use.** Every tool has been tested with Claude Desktop on Windows with real
+> Mendeley libraries. macOS and Linux pass the automated tests but have not yet been
+> tried with a real account: if you use it there, feedback is very welcome. Bug reports
+> and ideas go in [issues](https://github.com/victoriacarbonell/mendeley-mcp-connector/issues).
 
 An [MCP](https://modelcontextprotocol.io) server that lets Claude (or any MCP client) work
 with **your own** Mendeley reference library: search it, add references by DOI or by hand,
@@ -48,7 +58,9 @@ marked as non-destructive for the MCP client.
 
 - Python **3.11 or newer**.
 - A Mendeley account.
-- An MCP client. The instructions below use **Claude Desktop**.
+- An AI app that supports **local MCP servers**. The instructions below use
+  **Claude Desktop**, the client it has been tested with; see
+  [Other MCP clients](#other-mcp-clients) for the rest.
 
 ## 1. Register your Mendeley app
 
@@ -200,6 +212,19 @@ and prints no personal data.
 
 No credentials go in this file: the server reads them from the keyring.
 
+### Other MCP clients
+
+MCP is an open standard, so the connector also works with other AI apps that can run
+**local (stdio) MCP servers**, such as VS Code with GitHub Copilot, Cursor, LM Studio or
+Gemini CLI. Each app has its own settings file, but they all need the same two things:
+
+- **Command**: the full path from step 1 above.
+- **Arguments**: `serve`
+
+Apps that only connect to remote MCP servers over the internet cannot use it, because the
+connector runs on your computer. Only Claude Desktop has been tested so far; reports from
+other clients are welcome.
+
 **To update the connector**, check the [releases](https://github.com/victoriacarbonell/mendeley-mcp-connector/releases)
 and the [changelog](CHANGELOG.md), then run the `pipx install` command again with
 `--force` and the new version number, for example
@@ -288,7 +313,7 @@ the BibTeX is returned in the chat.
 ## Command-line reference
 
 ```text
-mendeley-mcp-connector serve          Run the MCP server over stdio (used by Claude Desktop)
+mendeley-mcp-connector serve          Run the MCP server over stdio (used by your MCP client)
 mendeley-mcp-connector auth login     Connect your Mendeley account
       --client-id ID                    Application ID (otherwise asked)
       --redirect-uri URL                Registered redirect URL (default http://localhost:8585/callback)
