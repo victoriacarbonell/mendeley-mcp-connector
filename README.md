@@ -117,22 +117,22 @@ Then **close the terminal and open a new one**, so it finds the `pipx` command.
 
 ### Install the connector
 
-The package is not on PyPI yet. Install it from GitHub with pipx:
+The package is not on PyPI yet. Install the latest release (v0.1.0) from GitHub with pipx:
 
 ```bash
-pipx install https://github.com/victoriacarbonell/mendeley-mcp-connector/archive/refs/heads/main.zip
+pipx install https://github.com/victoriacarbonell/mendeley-mcp-connector/archive/refs/tags/v0.1.0.zip
 ```
 
 If you have [Git](https://git-scm.com) installed, this works too:
 
 ```bash
-pipx install git+https://github.com/victoriacarbonell/mendeley-mcp-connector
+pipx install git+https://github.com/victoriacarbonell/mendeley-mcp-connector@v0.1.0
 ```
 
 Or from a clone, in a virtual environment:
 
 ```bash
-git clone https://github.com/victoriacarbonell/mendeley-mcp-connector
+git clone --branch v0.1.0 https://github.com/victoriacarbonell/mendeley-mcp-connector
 cd mendeley-mcp-connector
 python -m venv .venv
 # Windows:      .venv\Scripts\activate
@@ -200,12 +200,16 @@ and prints no personal data.
 
 No credentials go in this file: the server reads them from the keyring.
 
-**To update the connector**, run the same `pipx install` command again with `--force`, for
-example
+**To update the connector**, check the [releases](https://github.com/victoriacarbonell/mendeley-mcp-connector/releases)
+and the [changelog](CHANGELOG.md), then run the `pipx install` command again with
+`--force` and the new version number, for example
+`pipx install --force https://github.com/victoriacarbonell/mendeley-mcp-connector/archive/refs/tags/v0.1.0.zip`
+(or `git fetch --tags`, `git checkout` the new tag and `pip install .` in a clone). Then
+quit Claude Desktop completely, open it again and start a **new conversation**: existing
+conversations may keep the previous tool definitions.
+
+To try unreleased changes, install from `main` instead:
 `pipx install --force https://github.com/victoriacarbonell/mendeley-mcp-connector/archive/refs/heads/main.zip`
-(or `git pull` and `pip install .` in a clone). Then quit Claude Desktop completely, open
-it again and start a **new conversation**: existing conversations may keep the previous
-tool definitions.
 
 ## Tools
 
@@ -393,6 +397,8 @@ src/mendeley_mcp_connector/
       BibTeX export without overwriting
 - [ ] Tested with a real account on macOS and Linux (CI only so far)
 - [ ] Published on PyPI
+
+See the [changelog](CHANGELOG.md) for what changed in each release.
 
 ## License
 
