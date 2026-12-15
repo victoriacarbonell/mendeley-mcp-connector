@@ -52,16 +52,24 @@ marked as non-destructive for the MCP client.
 
 ## 1. Register your Mendeley app
 
-You need your own application ID and secret. This takes two minutes and is free.
+The connector talks to Mendeley through an "app" registered on the Mendeley Developer
+Portal. You register your own, once, with your own Mendeley account: this gives you an
+**application ID** and a **secret** that only you use. It takes two minutes and is free.
+Do not share your app with other people; each user registers their own.
 
-1. Go to <https://dev.mendeley.com/myapps.html> and sign in with your Mendeley account.
+1. Go to <https://dev.mendeley.com/myapps.html> and sign in with the same account you use
+   in Mendeley (Mendeley uses your Elsevier account).
 2. Choose **Register a new app** and fill in:
    - **Application name**: anything you like, e.g. `My MCP connector`. Avoid using
      "Mendeley" or Elsevier trademarks in the name.
    - **Description**: e.g. `Personal MCP server for my own library`.
-   - **Redirect URL**: exactly `http://localhost:8585/callback`
-3. Accept the terms, generate the **secret** and submit.
-4. Write down the **application ID** (a number) and the **secret**.
+   - **Redirect URL**: exactly `http://localhost:8585/callback`. This is the address on
+     your own computer where the browser returns after you log in; nothing is published
+     on the internet.
+3. Accept the terms, click **Generate secret** and submit the form.
+4. Copy the **application ID** (a number) and the **secret** somewhere safe. You will
+   paste them once, in [step 3](#3-log-in). Your app then appears under **My Apps**,
+   where you can edit the redirect URL or generate a new secret later.
 
 > **Keep the secret secret.** Store it in a password manager. Never put it in a file inside
 > a repository, in a screenshot or in a chat. If it leaks, generate a new one on the same
@@ -388,4 +396,20 @@ src/mendeley_mcp_connector/
 
 ## License
 
-[MIT](LICENSE) © Victoria Carbonell Sánchez
+Copyright © 2026 Victoria Carbonell Sánchez.
+
+This project is **source-available** under the
+[PolyForm Noncommercial License 1.0.0](LICENSE). In short (the [license text](LICENSE)
+is what counts):
+
+- **You may** use it, study it, modify it and share it, including modified versions, for
+  any noncommercial purpose: personal research and study, hobby projects, and use by
+  universities, schools, public research organisations, charities and government bodies.
+- **You may not** use it for commercial purposes: selling it or modified versions of it,
+  offering it as a paid product or service, or using it in a business.
+- **When you share it**, include the license (or its URL) and the `Required Notice:` line
+  at the top of [LICENSE](LICENSE).
+
+Because it restricts commercial use, this is not an OSI-approved open-source license. For
+commercial use, please [open an issue](https://github.com/victoriacarbonell/mendeley-mcp-connector/issues)
+to ask.
