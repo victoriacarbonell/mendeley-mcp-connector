@@ -7,7 +7,8 @@ name = "mendeley-mcp-connector"
 version = "0.1.0"
 description = "Unofficial MCP server that connects Claude (and other MCP clients) to your own Mendeley library."
 readme = "README.md"
-license = "PolyForm-Noncommercial-1.0.0"
+# PolyForm Strict is not on the SPDX list, hence the LicenseRef- form.
+license = "LicenseRef-PolyForm-Strict-1.0.0"
 license-files = ["LICENSE"]
 authors = [{ name = "Victoria Carbonell Sánchez" }]
 requires-python = ">=3.11"

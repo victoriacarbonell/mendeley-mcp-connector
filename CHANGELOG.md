@@ -8,6 +8,12 @@ minor versions may include breaking changes.
 
 ## [Unreleased]
 
+### Changed
+
+- Relicensed under the PolyForm Strict License 1.0.0: you may read and run the
+  software unmodified for noncommercial purposes, but not modify or distribute it.
+  Version 0.1.0 remains available under the PolyForm Noncommercial License 1.0.0.
+
 ## [0.1.0] - 2026-12-15
 
 First public release. Tested with Claude Desktop on Windows with real Mendeley libraries;

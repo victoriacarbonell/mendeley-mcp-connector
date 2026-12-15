@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/victoriacarbonell/mendeley-mcp-connector/actions/workflows/ci.yml"><img src="https://github.com/victoriacarbonell/mendeley-mcp-connector/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
   <img src="https://img.shields.io/badge/python-3.11%2B-3776AB" alt="Python 3.11 or newer">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-PolyForm%20Noncommercial-F59E0B" alt="License: PolyForm Noncommercial 1.0.0"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-PolyForm%20Strict-F472B6" alt="License: PolyForm Strict 1.0.0"></a>
 </p>
 
 > **Ready to use.** Every tool has been tested with Claude Desktop on Windows with real
@@ -430,17 +430,17 @@ See the [changelog](CHANGELOG.md) for what changed in each release.
 Copyright © 2026 Victoria Carbonell Sánchez.
 
 This project is **source-available** under the
-[PolyForm Noncommercial License 1.0.0](LICENSE). In short (the [license text](LICENSE)
-is what counts):
+[PolyForm Strict License 1.0.0](LICENSE). In short (the [license text](LICENSE) is what
+counts):
 
-- **You may** use it, study it, modify it and share it, including modified versions, for
-  any noncommercial purpose: personal research and study, hobby projects, and use by
-  universities, schools, public research organisations, charities and government bodies.
-- **You may not** use it for commercial purposes: selling it or modified versions of it,
-  offering it as a paid product or service, or using it in a business.
-- **When you share it**, include the license (or its URL) and the `Required Notice:` line
-  at the top of [LICENSE](LICENSE).
+- **You may** read the code and run it, unmodified, for a noncommercial purpose, such as
+  your own installation with your own Mendeley app for your own library.
+- **You may not** sell it or use it commercially, share or distribute copies of it, or
+  modify it or publish works based on it.
 
-Because it restricts commercial use, this is not an OSI-approved open-source license. For
-commercial use, please [open an issue](https://github.com/victoriacarbonell/mendeley-mcp-connector/issues)
-to ask.
+GitHub's terms let anyone view this public repository and fork it on GitHub; the
+license grants nothing beyond that. It is not an open-source license. To ask for any
+other use, [open an issue](https://github.com/victoriacarbonell/mendeley-mcp-connector/issues).
+
+Version 0.1.0 was released under the PolyForm Noncommercial License 1.0.0, which still
+applies to copies of that version.
