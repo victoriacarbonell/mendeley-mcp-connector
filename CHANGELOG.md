@@ -8,11 +8,20 @@ minor versions may include breaking changes.
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-28
+
 ### Changed
 
 - Relicensed under the PolyForm Strict License 1.0.0: you may read and run the
   software unmodified for noncommercial purposes, but not modify or distribute it.
   Version 0.1.0 remains available under the PolyForm Noncommercial License 1.0.0.
+
+### Fixed
+
+- BibTeX generated locally (used when Mendeley does not return it) no longer escapes
+  characters in DOIs and URLs, which could break links such as `10.1234/abc_12`.
+- Organisations in locally generated BibTeX are kept as a single author or editor, even
+  if the name contains "and" or commas.
 
 ## [0.1.0] - 2026-12-15
 
@@ -41,5 +50,6 @@ CI runs on Windows, macOS and Linux.
 - HTTP client with rate-limit retries and pagination that sends credentials only to
   `https://api.mendeley.com`.
 
-[Unreleased]: https://github.com/victoriacarbonell/mendeley-mcp-connector/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/victoriacarbonell/mendeley-mcp-connector/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/victoriacarbonell/mendeley-mcp-connector/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/victoriacarbonell/mendeley-mcp-connector/releases/tag/v0.1.0

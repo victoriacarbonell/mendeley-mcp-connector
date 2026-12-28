@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "mendeley-mcp-connector"
-version = "0.1.0"
+version = "0.1.1"
 description = "Unofficial MCP server that connects Claude (and other MCP clients) to your own Mendeley library."
 readme = "README.md"
 # PolyForm Strict is not on the SPDX list, hence the LicenseRef- form.

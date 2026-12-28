@@ -129,22 +129,22 @@ Then **close the terminal and open a new one**, so it finds the `pipx` command.
 
 ### Install the connector
 
-The package is not on PyPI yet. Install the latest release (v0.1.0) from GitHub with pipx:
+The package is not on PyPI yet. Install the latest release (v0.1.1) from GitHub with pipx:
 
 ```bash
-pipx install https://github.com/victoriacarbonell/mendeley-mcp-connector/archive/refs/tags/v0.1.0.zip
+pipx install https://github.com/victoriacarbonell/mendeley-mcp-connector/archive/refs/tags/v0.1.1.zip
 ```
 
 If you have [Git](https://git-scm.com) installed, this works too:
 
 ```bash
-pipx install git+https://github.com/victoriacarbonell/mendeley-mcp-connector@v0.1.0
+pipx install git+https://github.com/victoriacarbonell/mendeley-mcp-connector@v0.1.1
 ```
 
 Or from a clone, in a virtual environment:
 
 ```bash
-git clone --branch v0.1.0 https://github.com/victoriacarbonell/mendeley-mcp-connector
+git clone --branch v0.1.1 https://github.com/victoriacarbonell/mendeley-mcp-connector
 cd mendeley-mcp-connector
 python -m venv .venv
 # Windows:      .venv\Scripts\activate
@@ -228,7 +228,7 @@ other clients are welcome.
 **To update the connector**, check the [releases](https://github.com/victoriacarbonell/mendeley-mcp-connector/releases)
 and the [changelog](CHANGELOG.md), then run the `pipx install` command again with
 `--force` and the new version number, for example
-`pipx install --force https://github.com/victoriacarbonell/mendeley-mcp-connector/archive/refs/tags/v0.1.0.zip`
+`pipx install --force https://github.com/victoriacarbonell/mendeley-mcp-connector/archive/refs/tags/v0.1.1.zip`
 (or `git fetch --tags`, `git checkout` the new tag and `pip install .` in a clone). Then
 quit Claude Desktop completely, open it again and start a **new conversation**: existing
 conversations may keep the previous tool definitions.
@@ -394,7 +394,8 @@ ruff format --check .
 mypy
 ```
 
-CI runs lint, type checks and tests on Windows, macOS and Linux with Python 3.11 and 3.13.
+CI runs lint, type checks and tests on Windows and Linux with Python 3.11 and 3.13, and on
+macOS with Python 3.13. Changes that only touch documentation do not trigger it.
 Tests use only invented data. Please keep it that way, and never commit credentials.
 
 Project layout:

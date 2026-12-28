@@ -7,6 +7,7 @@ from mendeley_mcp_connector.services.bibtex import (
     escape,
     merge_bibliography,
     render_bibliography,
+    verbatim,
 )
 
 ARTICLE = {
@@ -41,7 +42,7 @@ def test_article_entry() -> None:
     assert "  month = mar" not in text  # month is a braced value
     assert "  month = {mar}" in text
     assert "  number = {3}" in text
-    assert "  doi = {10.1234/fake\\_2024}" in text
+    assert "  doi = {10.1234/fake_2024}" in text
     assert text.endswith("}\n")
 
 
@@ -59,11 +60,45 @@ def test_statute_becomes_misc_with_note_and_url() -> None:
     text = render_bibliography([statute])
 
     assert text.startswith("@misc{")
-    assert "  author = {Fictional Parliament}" in text
+    assert "  author = {{Fictional Parliament}}" in text
     assert "  howpublished = {Official Fake Gazette}" in text
     assert "  url = {https://example.org/fake-act}" in text
     assert "  urldate = {2026-01-15}" in text
     assert "  note = {Statute}" in text
+
+
+def test_doi_and_url_are_not_escaped() -> None:
+    document = {
+        "title": "Fake chapter",
+        "identifiers": {"doi": "10.1234/978-0-00-000000-0_12"},
+        "websites": ["https://example.org/a_b?x=1&y=50%25#top"],
+    }
+
+    text = render_bibliography([document])
+
+    assert "  doi = {10.1234/978-0-00-000000-0_12}" in text
+    assert "  url = {https://example.org/a_b?x=1&y=50%25#top}" in text
+
+
+def test_verbatim_cannot_break_the_entry() -> None:
+    assert verbatim("https://example.org/{a}\\b\n") == "https://example.org/%7Ba%7D%5Cb"
+
+
+def test_organisations_are_kept_as_one_name() -> None:
+    document = {
+        "title": "Fake report",
+        "authors": [
+            {"last_name": "Ministry of Fake Industry, Trade and Tourism"},
+            {"last_name": "Pérez", "first_name": "Ana"},
+            {"last_name": " "},
+        ],
+        "editors": [{"last_name": "Fake & Sons"}],
+    }
+
+    text = render_bibliography([document])
+
+    assert "  author = {{Ministry of Fake Industry, Trade and Tourism} and Pérez, Ana}" in text
+    assert "  editor = {{Fake \\& Sons}}" in text
 
 
 def test_duplicate_keys_get_suffixes() -> None:

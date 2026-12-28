@@ -42,6 +42,26 @@ def escape(value: str) -> str:
     return " ".join(text.split())
 
 
+def verbatim(value: str) -> str:
+    """Prepare a DOI or URL, which LaTeX reads literally: "a_b" must not become "a\\_b".
+
+    Only the characters that could break the BibTeX entry itself are percent-encoded.
+    """
+    text = "".join(value.split())
+    return text.replace("\\", "%5C").replace("{", "%7B").replace("}", "%7D")
+
+
+def _bibtex_person(person: Mapping[str, Any]) -> str:
+    """Name for an author or editor field.
+
+    A name without a first name is usually an organisation. The extra braces make BibTeX
+    treat it as one name, even if it contains "and" or commas.
+    """
+    name = escape(format_person(person))
+    has_first_name = bool(str(person.get("first_name") or "").strip())
+    return name if has_first_name or not name else f"{{{name}}}"
+
+
 def citation_key(document: Mapping[str, Any]) -> str:
     stored = document.get("citation_key")
     if isinstance(stored, str) and stored.strip():
@@ -63,10 +83,16 @@ def to_bibtex(document: Mapping[str, Any], key: str) -> str:
         elif isinstance(value, str) and value.strip():
             fields.append((name, escape(value)))
 
+    def add_verbatim(name: str, value: object) -> None:
+        if isinstance(value, str) and value.strip():
+            fields.append((name, verbatim(value)))
+
     add("title", document.get("title"))
     for field, people_key in (("author", "authors"), ("editor", "editors")):
         people = [
-            escape(format_person(p)) for p in document.get(people_key) or [] if isinstance(p, dict)
+            name
+            for p in document.get(people_key) or []
+            if isinstance(p, dict) and (name := _bibtex_person(p))
         ]
         if people:
             fields.append((field, " and ".join(people)))
@@ -85,9 +111,11 @@ def to_bibtex(document: Mapping[str, Any], key: str) -> str:
     add("address", document.get("city"))
     add("institution" if entry_type == "techreport" else "school", document.get("institution"))
     identifiers = document.get("identifiers") or {}
-    for name in ("doi", "isbn", "issn"):
-        add(name, identifiers.get(name) if isinstance(identifiers, dict) else None)
-    add("url", _first(document.get("websites")))
+    if isinstance(identifiers, dict):
+        add_verbatim("doi", identifiers.get("doi"))
+        add("isbn", identifiers.get("isbn"))
+        add("issn", identifiers.get("issn"))
+    add_verbatim("url", _first(document.get("websites")))
     accessed = document.get("accessed")
     if isinstance(accessed, str):
         add("urldate", accessed[:10])
