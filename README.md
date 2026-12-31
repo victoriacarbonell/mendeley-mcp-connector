@@ -129,7 +129,8 @@ Then **close the terminal and open a new one**, so it finds the `pipx` command.
 
 ### Install the connector
 
-The package is not on PyPI yet. Install the latest release (v0.1.1) from GitHub with pipx:
+The package is distributed only through GitHub, not PyPI. Install the latest release
+(v0.1.1) with pipx:
 
 ```bash
 pipx install https://github.com/victoriacarbonell/mendeley-mcp-connector/archive/refs/tags/v0.1.1.zip
@@ -422,7 +423,8 @@ src/mendeley_mcp_connector/
       under [Tools](#tools), including duplicate refusals, subfolders, PDF upload and
       BibTeX export without overwriting
 - [ ] Tested with a real account on macOS and Linux (CI only so far)
-- [ ] Published on PyPI
+
+There are no plans to publish it on PyPI: releases are available only on GitHub.
 
 See the [changelog](CHANGELOG.md) for what changed in each release.
 
