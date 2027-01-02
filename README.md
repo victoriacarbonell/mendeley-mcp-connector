@@ -357,6 +357,8 @@ Optional environment variables:
 - **What the model sees.** The metadata returned by the tools (titles, authors, abstracts,
   folder names) is sent to your MCP client and its model, under that provider's terms. PDF
   contents are never read or sent to the model.
+- **Reporting a problem.** If you find a vulnerability, report it in private, as the
+  [security policy](SECURITY.md) explains, not in a public issue.
 
 ## Known limitations
 
@@ -397,6 +399,7 @@ mypy
 
 CI runs lint, type checks and tests on Windows and Linux with Python 3.11 and 3.13, and on
 macOS with Python 3.13. Changes that only touch documentation do not trigger it.
+CodeQL scans the code, and Dependabot watches the dependencies for known vulnerabilities.
 Tests use only invented data. Please keep it that way, and never commit credentials.
 
 Project layout:
